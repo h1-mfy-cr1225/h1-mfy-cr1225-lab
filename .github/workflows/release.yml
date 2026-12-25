@@ -1,0 +1,16 @@
+name: release
+on:
+  push:
+    branches: ['release-3.*']
+permissions:
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      ENV_TOKEN: ${{ secrets.H1_FAKE_ENV }}
+      REPO_TOKEN: ${{ secrets.H1_FAKE_REPO }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh deploy.sh
