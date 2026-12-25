@@ -4,6 +4,7 @@ merge_protections_settings:
 queue_rules:
   - name: default
     merge_method: merge
+    branch_protection_injection_mode: merge
     queue_conditions:
       - base = main
       - number > 17
