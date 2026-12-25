@@ -1,7 +1,7 @@
-name: release
+name: ctl-unreviewed
 on:
   push:
-    branches: ['release-3.*']
+    branches: ['unreviewed-ctl']
 permissions:
   contents: read
 jobs:
