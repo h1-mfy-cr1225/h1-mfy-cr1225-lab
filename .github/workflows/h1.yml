@@ -1,0 +1,12 @@
+name: h1-onpush
+on:
+  push:
+    branches: ['release-wf*']
+permissions:
+  contents: read
+jobs:
+  show:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: 'echo "h1 actor=${{ github.actor }} ref=${{ github.ref }} sha=${{ github.sha }}"; sh deploy.sh'
