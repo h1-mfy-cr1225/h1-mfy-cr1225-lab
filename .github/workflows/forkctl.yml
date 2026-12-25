@@ -1,0 +1,23 @@
+name: fork-ctl
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  noenv:
+    runs-on: ubuntu-latest
+    env:
+      ENV_TOKEN: ${{ secrets.H1_FAKE_ENV }}
+      REPO_TOKEN: ${{ secrets.H1_FAKE_REPO }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh deploy.sh
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      ENV_TOKEN: ${{ secrets.H1_FAKE_ENV }}
+      REPO_TOKEN: ${{ secrets.H1_FAKE_REPO }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh deploy.sh
