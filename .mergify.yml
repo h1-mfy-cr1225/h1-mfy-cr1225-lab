@@ -1,15 +1,8 @@
-merge_protections_settings:
-  auto_merge_conditions: true
-
 queue_rules:
   - name: default
     merge_method: merge
-    branch_protection_injection_mode: merge
     queue_conditions:
-      - base = main
-      - number > 17
-    merge_conditions:
-      - check-success = pre-merge-tests
+      - label=h1-never
 
 conflict_resolvers:
   - auto: true
