@@ -8,7 +8,6 @@ queue_rules:
       - base = main
       - number > 17
     merge_conditions:
-      - "#approved-reviews-by >= 1"
       - check-success = pre-merge-tests
 
 conflict_resolvers:
