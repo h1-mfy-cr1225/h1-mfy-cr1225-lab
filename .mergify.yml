@@ -1,8 +1,2 @@
-queue_rules:
-  - name: default
-    merge_method: merge
-    queue_conditions:
-      - label=h1-never
-
 conflict_resolvers:
   - auto: true
